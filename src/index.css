@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Patchbay warm technical-musical palette */
+    --background: 28 15% 7%;
+    --foreground: 35 20% 94%;
+
+    --card: 28 12% 10%;
+    --card-foreground: 35 20% 94%;
+
+    --popover: 28 12% 10%;
+    --popover-foreground: 35 20% 94%;
+
+    --primary: 35 90% 58%;
+    --primary-foreground: 28 15% 7%;
+
+    --secondary: 28 10% 16%;
+    --secondary-foreground: 35 15% 85%;
+
+    --muted: 28 8% 14%;
+    --muted-foreground: 35 10% 55%;
+
+    --accent: 165 60% 42%;
+    --accent-foreground: 28 15% 7%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 35 20% 94%;
+
+    --border: 28 10% 18%;
+    --input: 28 10% 18%;
+    --ring: 35 90% 58%;
+
+    --radius: 0.75rem;
+
+    /* Patchbay custom tokens */
+    --node-active: 35 90% 58%;
+    --node-inactive: 28 10% 18%;
+    --cable-color: 165 60% 42%;
+    --path-glow: 35 90% 58%;
+    --signal-green: 165 60% 42%;
+    --signal-amber: 35 90% 58%;
+    --signal-dim: 28 8% 30%;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  /* Signal path animations */
+  .signal-pulse {
+    animation: signal-pulse 2s ease-in-out infinite;
+  }
+
+  .cable-flow {
+    animation: cable-flow 1.5s ease-in-out;
+  }
+
+  .node-activate {
+    animation: node-activate 0.3s ease-out forwards;
+  }
+
+  /* Glow effects */
+  .glow-amber {
+    box-shadow: 0 0 20px hsla(35, 90%, 58%, 0.3), 0 0 40px hsla(35, 90%, 58%, 0.1);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px hsla(165, 60%, 42%, 0.3), 0 0 40px hsla(165, 60%, 42%, 0.1);
+  }
+
+  .glow-subtle {
+    box-shadow: 0 0 30px hsla(35, 90%, 58%, 0.08);
+  }
+
+  /* Card styles */
+  .card-patch {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    transition: all 0.2s ease;
+  }
+
+  .card-patch:hover {
+    border-color: hsla(35, 90%, 58%, 0.4);
+    box-shadow: 0 0 20px hsla(35, 90%, 58%, 0.08);
+  }
+
+  .card-choice {
+    background: hsl(var(--card));
+    border: 2px solid hsl(var(--border));
+    border-radius: calc(var(--radius) * 1.5);
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+
+  .card-choice:hover {
+    border-color: hsl(var(--primary));
+    background: hsla(35, 90%, 58%, 0.06);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px hsla(35, 90%, 58%, 0.15);
+  }
+
+  .card-choice.selected {
+    border-color: hsl(var(--primary));
+    background: hsla(35, 90%, 58%, 0.1);
+    box-shadow: 0 0 0 1px hsla(35, 90%, 58%, 0.3), 0 8px 32px hsla(35, 90%, 58%, 0.15);
+  }
+
+  /* Signal path line */
+  .signal-line {
+    background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    height: 2px;
+    border-radius: 1px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 2px;
+  }
+}
+
+@keyframes signal-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes cable-flow {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  50% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes node-activate {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out forwards;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
